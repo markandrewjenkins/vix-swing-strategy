@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-30T23:00:30+00:00",
+  "generated_utc": "2026-11-30T23:05:26+00:00",
   "market": {
     "vix_spot": 21.96,
     "vix1m_used": 21.96,
@@ -133,10 +133,10 @@
         "day_high": 7372.7002,
         "regular_price": 7344.73,
         "regular_change": 0.006473,
-        "ext_price": 7342.23,
-        "ext_change": -0.000341,
+        "ext_price": 7356.76,
+        "ext_change": 0.001638,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T23:00:21+00:00"
+        "time": "2026-11-30T23:04:13+00:00"
       },
       "svxy": {
         "price": 53.55,
@@ -148,10 +148,10 @@
         "day_high": 53.83,
         "regular_price": 53.55,
         "regular_change": 0.023314,
-        "ext_price": 53.53,
-        "ext_change": -0.000373,
+        "ext_price": 53.4,
+        "ext_change": -0.002801,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T22:25:00+00:00"
+        "time": "2026-11-30T22:54:47+00:00"
       },
       "uvxy": {
         "price": 20.84,
@@ -163,10 +163,10 @@
         "day_high": 22.4221,
         "regular_price": 20.84,
         "regular_change": -0.095093,
-        "ext_price": 20.99,
-        "ext_change": 0.007198,
+        "ext_price": 20.901,
+        "ext_change": 0.002927,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T22:55:13+00:00"
+        "time": "2026-11-30T23:03:15+00:00"
       },
       "svix": {
         "price": 18.81,
@@ -178,10 +178,10 @@
         "day_high": 18.985,
         "regular_price": 18.81,
         "regular_change": 0.046745,
-        "ext_price": 18.7347,
-        "ext_change": -0.004003,
+        "ext_price": 18.65,
+        "ext_change": -0.008506,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T22:55:45+00:00"
+        "time": "2026-11-30T23:01:42+00:00"
       },
       "uvix": {
         "price": 42.45,
@@ -208,10 +208,10 @@
         "day_high": 51.3,
         "regular_price": 50.35,
         "regular_change": 0.032821,
-        "ext_price": 50.29,
-        "ext_change": -0.001192,
+        "ext_price": 50.81,
+        "ext_change": 0.009136,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T23:00:25+00:00"
+        "time": "2026-11-30T23:04:15+00:00"
       },
       "sqqq": {
         "price": 44.2801,
@@ -223,10 +223,10 @@
         "day_high": 45.2,
         "regular_price": 44.2801,
         "regular_change": -0.033818,
-        "ext_price": 44.29,
-        "ext_change": 0.000224,
+        "ext_price": 43.903,
+        "ext_change": -0.008516,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T23:00:13+00:00"
+        "time": "2026-11-30T23:04:06+00:00"
       },
       "spy": {
         "price": 732.57,
@@ -238,10 +238,10 @@
         "day_high": 735.74,
         "regular_price": 732.57,
         "regular_change": 0.002422,
-        "ext_price": 732.32,
-        "ext_change": -0.000341,
+        "ext_price": 733.77,
+        "ext_change": 0.001638,
         "reg_time": "2026-11-30T21:00:00+00:00",
-        "time": "2026-11-30T23:00:21+00:00"
+        "time": "2026-11-30T23:04:13+00:00"
       }
     }
   },
@@ -293,15 +293,14 @@
   },
   "cboe_refreshed": true,
   "official": {
-    "date": "2026-11-27",
-    "position": "LONG_VOL_SELLER",
-    "signal": "HOLD_SVXY",
-    "open_pnl": -0.083906,
-    "equity": 141728776.65,
-    "entry_date": "2026-11-02",
-    "entry_price": 58.4547,
-    "pos_size": 1.5,
-    "open_pnl_live": true
+    "date": "2026-11-30",
+    "position": "CASH",
+    "signal": "EXIT_SVXY",
+    "open_pnl": -0.084248,
+    "equity": 147265542.55,
+    "entry_date": null,
+    "entry_price": null,
+    "pos_size": 0.0
   },
   "note": "Term structure is CBOE end-of-day (re-fetched only after the ~5:30pm ET post; cached intraday). VIX spot & ETF quotes are Yahoo intraday (~15-min delayed). Live signals refresh ~every 5 min so you can see where the EOD reading is heading; signals finalize at the ~7pm ET evaluation and trade the next open."
 }
