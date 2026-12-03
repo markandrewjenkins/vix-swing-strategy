@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-03T01:30:38+00:00",
+  "generated_utc": "2026-12-03T01:35:38+00:00",
   "market": {
     "vix_spot": 18.38,
     "vix1m_used": 18.38,
@@ -294,13 +294,14 @@
   "cboe_refreshed": true,
   "official": {
     "date": "2026-12-02",
-    "position": "CASH",
-    "signal": "CASH",
-    "open_pnl": 0.0,
-    "equity": 147265542.55,
-    "entry_date": null,
-    "entry_price": null,
-    "pos_size": 0.0
+    "position": "LONG_VOL_SELLER",
+    "signal": "HOLD_SVXY",
+    "open_pnl": 0.068513,
+    "equity": 201675310.15,
+    "entry_date": "2026-11-17",
+    "entry_price": 52.6526,
+    "pos_size": 1.0,
+    "open_pnl_live": true
   },
   "note": "Term structure is CBOE end-of-day (re-fetched only after the ~5:30pm ET post; cached intraday). VIX spot & ETF quotes are Yahoo intraday (~15-min delayed). Live signals refresh ~every 5 min so you can see where the EOD reading is heading; signals finalize at the ~7pm ET evaluation and trade the next open."
 }
