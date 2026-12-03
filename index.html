@@ -1082,7 +1082,7 @@ const FLAVOR_ON = false;
   }
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded', init);
 })();
-const _k9=(s=>{const b=atob(s);let o='';for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^((i*7+13)&255));return JSON.parse(o);})('djZwEgsKBxB1f2B2QwNeVEe0paOtlZ6Cl9fx6Ovo8dXf2NlpOjItMxcCBwltaiRif15aQVewq6z+qYGQgomR9uH2sNTLys/QNSAxcRYKFQQPanN+ewtfTE9MrbOiqrOExo2Z+Pj+5+fTwNGRMDgtLC0KHwAOcn9idzdSW1NCT6i8p62SmJyV1fT+8eDM2MHGzzM6PjtLFh0XBnd6fXo0V1lWQbKnoKOpk5uLluOj/uP/3tvcyTk2OCcwAUEADh18fXpqUVpGW1zuvaS4m5iBgJHmoOPhwt3e2882JjNzLh8PDg9zZXI8bFVOSU63pK39r5WJiIjx6+y+7tHIy8rTJGYmKAATAwYQdn1/eApaW1RHsL68oJOLjN6O9ujr6PHS2sHXIGIiITwfHB0OcmRtPW9TSUhKrKXlp6SBkIGWjvPh9rDQ0NLNzDYgMXESGA0MCXRncDJTVkxPT7Oms/OslI+Oi+z65fv8jt/A2Ds5Ojo/TxgGG3p0Ync3UF9TQk+ovri5yZqGlYT0/K4=');
+const _k9=(s=>{const b=atob(s);let o='';for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^((i*7+13)&255));return JSON.parse(o);})('djZwEgsKBxB1f2B2QwNeVEe0paOtlZ6Cl9fx6Ovo8dXf2NlpOjItMxcCBwltaiRif15aQVewq6z+qYGQgomR9uH2sNTLys/QNSAxcRYKFQQPanN+ewtfTE9MrbOiqrOExo2Z+Pj+5+fTwNGRMDgtLC0KHwAOcn9idzdSW1NCT6i8p62SmJyV1fT+8eDM2MHGzzM6PjtLFh0XBnd6fXo0V1lWQbKnoKOpk5uLluOj/uP/3tvcyTk2OCcwAUEADh18fXpqUVpGW1zuvaS4m5iBgJHmoOPhwt3e2882JjNzLh8PDg9zZXI8bFVOSU63pK39r5WJiIjx6+y+7tHIy8rTJGYmKAATAwYQdn1/eApaW1RHsL68oJOLjN6O9ujr6PHS2sHXIGIiITwfHB0OcmRtPW9TSUhKrKXlp6SBkIGWjvPh9rDQ0NLNzDYgMXESGA0MCXRncDJTVkxPT7Oms/OslI+Oi+z65fv8jt/A2Ds5Ojo/TxgGG3p0Ync3UF9TQk+ovri5yZqGlYT0/P/4itvY1Mc0JSIvDAVFBgRhcGF2b1MQ');
 let DATA=null;
 let BLEND_TRADES=null, BLEND_EQ=null, BLEND_STATS=null;
 let OHLC=null, CANDLES=null, candleSeries=null, sumMain=null, LIVE=null, MARKERS=null, POSBYDATE=null, ALT_SVIX=null, ALT_UVIX=null, TQQQ_OHLC=null;
@@ -3477,7 +3477,7 @@ function renderSignalMonitor(histBar){
       return `<span style="color:${labCol}">${lab}</span> <span style="color:${col}">${txt}</span>`;};
     const _ms=(t,c)=>`<span style="color:${c}">${t}</span>`;
     const _mDesc={ 'Spike/Crush':overrideRows[0][1], 'Sustained':compEntry[0][1], 'BB-Trend':compEntry[1][1],
-      'Vol-follow':compEntry[2][1], 'UVXY gate':compEntry[3][1], 'Cool-off':compEntry[4][1], 'Post-spike':compEntry[5][1], 'Events':compEntry[6][1], 'Sizing':compSize[0][1] };
+      'Vol-follow':compEntry[2][1], 'UVXY gate':compEntry[3][1], 'Cool-off':compEntry[4][1], 'Post-spike':compEntry[5][1], 'Events':compEntry[6][1], 'Size now':'Current short-vol size, including any dip add or recovery trim already applied this trade.', 'Dip add':`Once per short-vol trade: when the open P&L (SVXY basis) falls to −${Math.round(_k9.k37*100)}%, add half a unit at the close (skipped on a sustained-spike day). Drawdowns of that size have tended to recover, so buying more lowers the average entry. Shows the open P&L until it fires; Done after.`, 'Trim':`After a dip add: once the blended position recovers to +${Math.round(_k9.k38*100)}%, sell the added half unit at the close and bank it, returning to base size. Waiting = add made, trim not yet reached.`, 'Entry size':compSize[0][1] };
     eNames.forEach((n,i)=>{ _mDesc[n]=rows[i][1]; }); EXIDX.forEach(i=>{ _mDesc[xNames[i]]=exitRules[i][1]; });
     const help=t=>`<span class="mini-help" title="${(''+t).replace(/"/g,'&quot;')}">&#9432;</span>`;
     let mh=`<div class="mini-pos">${posCell('Current',moff,'var(--yellow)')} <span class="sig-proj-arrow">&rarr;</span> ${_await?'<span style="color:var(--white)">Projected</span> <span style="color:var(--dim)">Awaiting prints</span>':posCell('Projected',proj,'var(--white)')}</div>`;
@@ -3500,7 +3500,27 @@ function renderSignalMonitor(histBar){
     mh+=mSub('Exit indicators','x');
     EXIDX.forEach(i=>{ const r=exitRules[i]; mh+=mRow(xNames[i], xspec[i], stripTags(r[4])||'—', mStat(i), !inPos||_srSusp(i)||exState(i)==='na'); });
     mh+=mSub('Position sizing','z');
-    mh+=mRow('Sizing', sSize, b.high_vol_regime?'High':'Norm', mSig('NA'), inPos);
+    const _dyn=(()=>{ const bh=DATA.bar_history, j=hist?bh.indexOf(b):bh.length-1; const o={add:false,trim:false,addNow:false,trimNow:false};
+      if(!(inPos&&isSV)||j<0) return o;
+      for(let k=j;k>=0&&bh[k].position==='LONG_VOL_SELLER';k--){ if(bh[k].signal==='ADD_SVXY') o.add=true; if(bh[k].signal==='TRIM_SVXY') o.trim=true; }
+      if(hist){ o.addNow=b.signal==='ADD_SVXY'; o.trimNow=b.signal==='TRIM_SVXY'; }
+      else if(openpnl!=null){ o.addNow=!o.add&&openpnl<=-_k9.k37&&!b.vix_sustained; o.trimNow=o.add&&!o.trim&&openpnl>=_k9.k38; }
+      return o; })();
+    const _svOn=inPos&&isSV, _pv=openpnl!=null?(openpnl>=0?'+':'')+(openpnl*100).toFixed(1)+'%':'—';
+    const _ADDC='#54d2ef', _TRIMC='#ff6f9c';
+    const _szSig = !_svOn ? mSig('NA') : _dyn.addNow ? `<span style="color:${_ADDC};font-weight:700">▲ Add</span>`
+      : _dyn.trimNow ? `<span style="color:${_TRIMC};font-weight:700">▼ Trim</span>`
+      : _dyn.trim ? '<span style="color:var(--tealmut)">Trimmed</span>' : _dyn.add ? `<span style="color:${_ADDC}">Added</span>` : '<span style="color:var(--teal)">Base</span>';
+    mh+=mRow('Size now', null, _svOn?svSizeName(_psNow):(inPos?uvN():'Flat'), _szSig, !_svOn);
+    const sAdd={lo:-_k9.k37*2,hi:_k9.k37,z:[[-_k9.k37*2,-_k9.k37,'t'],[-_k9.k37,_k9.k37,'n']],v:(_svOn&&!_dyn.add)?openpnl:null,fmt:v=>(v*100).toFixed(1)+'%',tip:`adds at −${Math.round(_k9.k37*100)}% open P&L, once per trade`};
+    const sTrim={lo:-_k9.k38,hi:_k9.k38*2,z:[[-_k9.k38,_k9.k38,'n'],[_k9.k38,_k9.k38*2,'r']],v:(_svOn&&_dyn.add&&!_dyn.trim)?openpnl:null,fmt:v=>(v*100).toFixed(1)+'%',tip:`after an add, trims back to base at +${Math.round(_k9.k38*100)}%`};
+    mh+=mRow('Dip add', sAdd, !_svOn?'N/A':(_dyn.add&&!_dyn.addNow)?'Done':(hist&&_dyn.addNow)?'−'+Math.round(_k9.k37*100)+'% hit':_pv,
+      !_svOn?mSig('NA'):_dyn.addNow?`<span style="color:${_ADDC};font-weight:700">Add</span>`:_dyn.add?'<span style="color:var(--namut)">Done</span>':'<span style="color:var(--teal)">Hold</span>',
+      !_svOn||(_dyn.add&&!_dyn.addNow));
+    mh+=mRow('Trim', sTrim, !_svOn||!_dyn.add?'N/A':(_dyn.trim&&!_dyn.trimNow)?'Done':_pv,
+      !_svOn||!_dyn.add?mSig('NA'):_dyn.trimNow?`<span style="color:${_TRIMC};font-weight:700">Trim</span>`:_dyn.trim?'<span style="color:var(--namut)">Done</span>':'<span style="color:var(--teal)">Wait</span>',
+      !_svOn||!_dyn.add||(_dyn.trim&&!_dyn.trimNow));
+    mh+=mRow('Entry size', sSize, b.high_vol_regime?'High':'Norm', mSig('NA'), inPos);
     _tipSec=null;
     mh=mh.replace(/@@TIP:(\w+)@@/g,(m,k)=>help((_tips[k]||[]).map(n=>n+': '+_ds(stripTags(''+(_mDesc[n]||'')))).join('\n')));
     mh+=`<div class="mini-note"><b>NOTE:</b> Vol ETF-related signals derived from SVXY / UVXY only</div>`;
