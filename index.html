@@ -3458,7 +3458,7 @@ function renderSignalMonitor(histBar){
     const mStat=i=>{
       const s=exState(i);
       if(s==='exit') return '<span style="color:var(--cashc)">Exit</span>';
-      if(s==='held') return '<span style="color:var(--amber)" title="Exit signal held — the short-vol entry conditions are still met this evening, so the position is kept">Held</span>';
+      if(s==='held') return `<span style="color:var(--amber)" title="${_srHeld?'Exit triggered but held: this trade is in its post-spike hold'+(_srHoldLeft?' ('+_srHoldLeft+' session'+(_srHoldLeft>1?'s':'')+' left)':'')+', which pauses every exit except Take Profit':'Exit triggered but held: the short-vol entry conditions are still met this evening, so the position is kept'}">Held</span>`;
       if(s==='hold') return `<span style="color:${holdColor}">Hold</span>`;
       return '<span style="color:var(--namut)">N/A</span>';
     };
