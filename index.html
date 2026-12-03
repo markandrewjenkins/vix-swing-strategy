@@ -435,7 +435,7 @@ table.sig-mon th:nth-child(6),table.sig-mon td:nth-child(6){ width:9%; }
   animation:cdlripple .4s ease-out forwards; }
 @keyframes cdlripple { 0% { transform:translate(-50%,-50%) scale(0.45); opacity:0.7 } 70% { opacity:0.18 } 100% { transform:translate(-50%,-50%) scale(1.55); opacity:0 } }
 .mini-mon { position:absolute; top:12px; right:66px; bottom:36px; z-index:5; pointer-events:none; }
-.mini-mon .mini-inner { position:absolute; top:0; right:0; transform-origin:top right; width:252px;
+.mini-mon .mini-inner { position:absolute; top:0; right:0; transform-origin:top right; width:264px;
   background:rgba(20,17,11,0.84); border:1px solid var(--border2); border-radius:16px; padding:8px 12px 9px;
   font-size:0.64rem; backdrop-filter:blur(2px); }
 .mini-mon.mini-collapsed .mini-body { display:none; }
@@ -458,7 +458,7 @@ table.sig-mon tr.sig-standalone td { border-top:1px dashed var(--border2); }
 .mini-row .mini-name { color:var(--yellow); width:64px; flex:none; }
 .mini-row .mini-val { width:46px; flex:none; text-align:right; color:var(--white); }
 .mini-row .mini-bar { width:72px; flex:none; }
-.mini-row .mini-sig { width:34px; flex:none; text-align:left; font-size:0.6rem; }
+.mini-row .mini-sig { width:46px; flex:none; text-align:left; font-size:0.6rem; }
 table.sig-mon th { text-align:left; color:var(--dim); font-weight:600; text-transform:uppercase; font-size:0.64rem; letter-spacing:0.04em; padding:6px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
 table.sig-mon td { padding:7px 10px; border-bottom:1px solid var(--border); color:var(--text); vertical-align:middle; }
 table.sig-mon td.sig-name { color:var(--yellow); font-weight:600; }
@@ -611,7 +611,7 @@ body.mob #mini-monitor .mini-sub { font-size:0.66rem; }
 body.mob #mini-monitor .mini-row { margin:2px 0; }
 body.mob #mini-monitor .mini-row .mini-name { width:92px; }
 body.mob #mini-monitor .mini-row .mini-val { width:54px; }
-body.mob #mini-monitor .mini-row .mini-sig { font-size:0.68rem; width:42px; }
+body.mob #mini-monitor .mini-row .mini-sig { font-size:0.68rem; width:56px; }
 body.mob #mini-monitor .mini-note { font-size:0.62rem; white-space:normal; }
 body.mob #mini-monitor .mini-exp { font-size:0.8rem; }
 body.mob table.sig-mon, body.mob table.sig-mon tbody { display:block; width:100%; }
@@ -3169,7 +3169,7 @@ function renderSignalMonitor(histBar){
   };
   const stat = i => { const s=exState(i);
     if(s==='exit') return `<span style="color:var(--cashc);font-weight:700">Exit</span>`;
-    if(s==='held') return `<span style="color:var(--amber);font-weight:700" title="${_srHeld?'Exit signal held — the post-spike hold pauses every exit except Take Profit':'Exit signal held — the short-vol entry conditions are still met this evening, so the position is kept'}">Held</span>`;
+    if(s==='held') return `<span style="color:var(--amber);font-weight:700" title="${_srHeld?'Exit triggered but overridden: the post-spike hold pauses every exit except Take Profit':'Exit triggered but overridden: the short-vol entry conditions are still met this evening, so the position is kept'}">Overridden</span>`;
     if(s==='hold') return `<span style="color:${holdColor};font-weight:700">Hold</span>`;
     return `<span style="color:var(--namut);font-weight:700">N/A</span>`;
   };
@@ -3274,7 +3274,7 @@ function renderSignalMonitor(histBar){
     + `${DOT}<span class="sig-rf">(${entryRefreshed}/${nEntry} refreshed)</span></div>`;
   const exitMix = `<div class="sig-proj-mixline" style="margin-bottom:7px"><span class="lbl">Exit indicator mix</span>`
     + `<b style="color:var(--teal)">${exHold} hold</b>${DOT}<b style="color:var(--coral)">${exExit} exit</b>`
-    + (exHeld ? `${DOT}<b style="color:var(--amber)" title="${'Exit signal held — the short-vol entry conditions are still met this evening, so the position is kept'}">${exHeld} held</b>` : '')
+    + (exHeld ? `${DOT}<b style="color:var(--amber)" title="${_srHeld?'Exit triggered but overridden: the post-spike hold pauses every exit except Take Profit':'Exit triggered but overridden: the short-vol entry conditions are still met this evening, so the position is kept'}">${exHeld} overridden</b>` : '')
     + `${DOT}<span class="sig-rf">(${exRefreshed}/${nExit} refreshed)</span></div>`;
   const _pips=(n,tot,col)=>{let s='';for(let k=0;k<tot;k++)s+=`<span style="color:${k<n?col:'var(--border2)'}">&#9679;</span>`;return s;};
   rows.forEach((r,i)=>{ r[7]=gaugeHtml(egauge[i].lo,egauge[i].hi,egauge[i].z,egauge[i].v,egauge[i].tip,egauge[i].fmt,{dull:_dullTerm(i)}); });
@@ -3458,7 +3458,7 @@ function renderSignalMonitor(histBar){
     const mStat=i=>{
       const s=exState(i);
       if(s==='exit') return '<span style="color:var(--cashc)">Exit</span>';
-      if(s==='held') return `<span style="color:var(--amber)" title="${_srHeld?'Exit triggered but held: this trade is in its post-spike hold'+(_srHoldLeft?' ('+_srHoldLeft+' session'+(_srHoldLeft>1?'s':'')+' left)':'')+', which pauses every exit except Take Profit':'Exit triggered but held: the short-vol entry conditions are still met this evening, so the position is kept'}">Held</span>`;
+      if(s==='held') return `<span style="color:var(--amber)" title="${_srHeld?'Exit triggered but overridden: this trade is in its post-spike hold'+(_srHoldLeft?' ('+_srHoldLeft+' session'+(_srHoldLeft>1?'s':'')+' left)':'')+', which pauses every exit except Take Profit':'Exit triggered but overridden: the short-vol entry conditions are still met this evening, so the position is kept'}">Overridden</span>`;
       if(s==='hold') return `<span style="color:${holdColor}">Hold</span>`;
       return '<span style="color:var(--namut)">N/A</span>';
     };
@@ -3482,7 +3482,7 @@ function renderSignalMonitor(histBar){
     const help=t=>`<span class="mini-help" title="${(''+t).replace(/"/g,'&quot;')}">&#9432;</span>`;
     let mh=`<div class="mini-pos">${posCell('Current',moff,'var(--yellow)')} <span class="sig-proj-arrow">&rarr;</span> ${_await?'<span style="color:var(--white)">Projected</span> <span style="color:var(--dim)">Awaiting prints</span>':posCell('Projected',proj,'var(--white)')}</div>`;
     const _cmbo = inPos
-      ? `Hold ${_pips(exHold,nExit,holdColor)} ${exHold}/${nExit} &nbsp; Exit ${_pips(exExit,nExit,'var(--cashc)')} ${exExit}/${nExit}${exHeld?` &nbsp; <span style="color:var(--amber)">Held ${exHeld}</span>`:''}`
+      ? `Hold ${_pips(exHold,nExit,holdColor)} ${exHold}/${nExit} &nbsp; Exit ${_pips(exExit,nExit,'var(--cashc)')} ${exExit}/${nExit}${exHeld?` &nbsp; <span style="color:var(--amber)">Overridden ${exHeld}</span>`:''}`
       : `SV ${_pips(svxyN,SVN,'var(--teal)')} ${svxyN}/${SVN} &nbsp; LV ${_pips(uvxy4,4,'var(--coral)')} ${uvxy4}/4`;
     const _cmboDim = (!inPos && ovrActive) ? ' style="opacity:0.5"' : '';
     mh+=`<div class="mini-combo"><span${_cmboDim}>${_cmbo}</span></div>`;
