@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-03T23:00:30+00:00",
+  "generated_utc": "2026-12-03T23:05:27+00:00",
   "market": {
     "vix_spot": 18.46,
     "vix1m_used": 18.46,
@@ -19,17 +19,17 @@
       "vix3m_date": "2026-12-03",
       "vix3m_chg": 0.002963,
       "vix3m_ref": 20.25,
-      "vix6m": 21.88,
-      "vix6m_date": "2026-12-02",
-      "vix6m_chg": -0.020591,
+      "vix6m": 21.91,
+      "vix6m_date": "2026-12-03",
+      "vix6m_chg": 0.001371,
       "vix6m_ref": 21.88,
       "vix1y": 22.9,
       "vix1y_date": "2026-12-03",
       "vix1y_chg": 0.0,
       "vix1y_ref": 22.9,
-      "vvix": 86.95,
-      "vvix_date": "2026-12-02",
-      "vvix_chg": -0.033137,
+      "vvix": 88.18,
+      "vvix_date": "2026-12-03",
+      "vvix_chg": 0.014146,
       "vvix_ref": 86.95
     },
     "quotes": {
@@ -133,10 +133,10 @@
         "day_high": 7421.7798,
         "regular_price": 7405.98,
         "regular_change": 0.000469,
-        "ext_price": 7405.88,
-        "ext_change": -1.4e-05,
+        "ext_price": 7405.68,
+        "ext_change": -4.1e-05,
         "reg_time": "2026-12-03T21:00:00+00:00",
-        "time": "2026-12-03T23:00:36+00:00"
+        "time": "2026-12-03T23:05:29+00:00"
       },
       "svxy": {
         "price": 56.19,
@@ -163,10 +163,10 @@
         "day_high": 18.725,
         "regular_price": 17.88,
         "regular_change": 0.001681,
-        "ext_price": 17.9731,
-        "ext_change": 0.005207,
+        "ext_price": 17.7099,
+        "ext_change": -0.009513,
         "reg_time": "2026-12-03T21:00:00+00:00",
-        "time": "2026-12-03T22:35:00+00:00"
+        "time": "2026-12-03T23:05:03+00:00"
       },
       "svix": {
         "price": 20.75,
@@ -178,10 +178,10 @@
         "day_high": 20.9,
         "regular_price": 20.75,
         "regular_change": -0.001444,
-        "ext_price": 20.78,
-        "ext_change": 0.001446,
+        "ext_price": 20.8353,
+        "ext_change": 0.004111,
         "reg_time": "2026-12-03T21:00:00+00:00",
-        "time": "2026-12-03T22:53:23+00:00"
+        "time": "2026-12-03T23:04:50+00:00"
       },
       "uvix": {
         "price": 34.23,
@@ -208,10 +208,10 @@
         "day_high": 54.43,
         "regular_price": 53.58,
         "regular_change": 0.029395,
-        "ext_price": 53.85,
-        "ext_change": 0.005039,
+        "ext_price": 53.84,
+        "ext_change": 0.004853,
         "reg_time": "2026-12-03T21:00:00+00:00",
-        "time": "2026-12-03T23:00:34+00:00"
+        "time": "2026-12-03T23:05:32+00:00"
       },
       "sqqq": {
         "price": 41.4894,
@@ -223,10 +223,10 @@
         "day_high": 43.1053,
         "regular_price": 41.4894,
         "regular_change": -0.02884,
-        "ext_price": 41.2447,
-        "ext_change": -0.005898,
+        "ext_price": 41.19,
+        "ext_change": -0.007216,
         "reg_time": "2026-12-03T21:00:00+00:00",
-        "time": "2026-12-03T23:00:36+00:00"
+        "time": "2026-12-03T23:05:10+00:00"
       },
       "spy": {
         "price": 739.23,
@@ -238,16 +238,16 @@
         "day_high": 740.735,
         "regular_price": 739.23,
         "regular_change": 0.001043,
-        "ext_price": 739.22,
-        "ext_change": -1.4e-05,
+        "ext_price": 739.2,
+        "ext_change": -4.1e-05,
         "reg_time": "2026-12-03T21:00:00+00:00",
-        "time": "2026-12-03T23:00:36+00:00"
+        "time": "2026-12-03T23:05:29+00:00"
       }
     }
   },
   "derived": {
     "contango": 0.100217,
-    "backend_slope": 0.077302,
+    "backend_slope": 0.078779,
     "vdelta": 0.47,
     "ratio_1m_3m": 0.9089,
     "move_vix_ratio": 5.02,
@@ -293,11 +293,11 @@
   },
   "cboe_refreshed": true,
   "official": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "position": "LONG_VOL_SELLER",
     "signal": "HOLD_SVXY",
     "open_pnl": 0.067184,
-    "equity": 201675305.89,
+    "equity": 201396050.3,
     "entry_date": "2026-11-17",
     "entry_price": 52.6526,
     "pos_size": 1.0,
