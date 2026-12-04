@@ -305,6 +305,10 @@ tr:hover td { background: #1f1a10 }
 .live-pos-lbl { color: var(--dim, #909090); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6rem; }
 .live-pos-val { font-weight: 700; font-size: 1.2rem; letter-spacing: 0.01em; display: inline-flex; align-items: baseline; gap: 8px; }
 .live-pos-val .live-chg { font-size: 0.82rem; }
+.live-posnext { font-size: 0.78rem; letter-spacing: 0.03em; white-space: nowrap; }
+.live-posnext:empty { display: none; }
+.live-posnext span { color: var(--dim); font-weight: 400; }
+.live-posnext.pos-svxy { color: var(--teal); } .live-posnext.pos-uvxy { color: var(--coral); } .live-posnext.pos-cash { color: var(--dim); }
 .live-vdiv { width: 1px; align-self: stretch; background: var(--border2, #555); }
 .live-quotes { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; flex: 1; }
 .live-row { display: flex; align-items: baseline; gap: 13px; flex-wrap: wrap; }
@@ -480,6 +484,9 @@ table.sig-mon td.sig-desc { color:var(--dim); font-size:0.75rem; }
 .mini-why { font-size:0.55rem; color:var(--dim); line-height:1.4; margin:1px 0 2px; white-space:normal;
   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; height:5.6em; }
 .mini-why b { color:var(--white); font-weight:600; }
+.act-badge { display:inline-block; font-size:0.66rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:1px 6px; border-radius:3px; border:1px solid currentColor; vertical-align:middle; line-height:1.35; }
+.act-pending { color:var(--amber); } .act-done { color:var(--teal); } .act-wait { color:var(--dim); } .act-late { color:var(--coral); }
+.act-line { font-size:0.8rem; margin:3px 0 2px; } .act-line.act-warn { color:var(--coral); }
 .sig-proj-row1 { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 11px; font-size:0.95rem; margin-bottom:3px; }
 .sig-proj-row2 { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 30px; font-size:0.8rem; margin-bottom:4px; }
 .sig-proj-row1 > div, .sig-proj-row2 > div { white-space:nowrap; }
@@ -683,7 +690,7 @@ body.mob #m-menu::before { content:''; display:block; width:16px; height:12px;
   <div class="live-main">
     <div class="live-pos-block">
       <span class="live-pos-lbl">Current Position</span>
-      <span class="live-pos-val"><span class="live-val" id="lv-pos">—</span><span class="live-chg" id="lv-pospnl"></span></span>
+      <span class="live-pos-val"><span class="live-val" id="lv-pos">—</span><span class="live-chg" id="lv-pospnl"></span><span class="live-posnext" id="lv-posnext"></span></span>
     </div>
     <div class="live-vdiv"></div>
     <div class="live-quotes">
@@ -1728,16 +1735,49 @@ function _openPosReturn(L, sv, uv, entryDate, realPnl){
   if(alt==null && realPnl!=null){ const lv=altLeverage(); alt=realPnl*(sv?lv.svF:lv.uvF); }
   return (alt!=null)?alt:realPnl;
 }
+const _AH_END_SOD = 72000, _CLOSE_SOD = 57600, _LATE_SOD = 70200;
+const _ACT = { LONG_SVXY:['CASH','SVXY','Buy'], LONG_UVXY:['CASH','UVXY','Buy'], EXIT_SVXY:['SVXY','CASH','Sell'],
+               EXIT_UVXY:['UVXY','CASH','Sell'], ADD_SVXY:['SVXY','SVXY','Add to'], TRIM_SVXY:['SVXY','SVXY','Trim'] };
+function _isTradingDay(ds){ const w=new Date(ds+'T12:00:00Z').getUTCDay(); return w!==0 && w!==6 && !_MKT_HOLIDAYS.has(ds); }
+function _nextTradingDay(ds){ let t=Date.parse(ds+'T12:00:00Z');
+  for(let k=0;k<12;k++){ t+=86400000; const x=new Date(t).toISOString().slice(0,10); if(_isTradingDay(x)) return x; } return null; }
+function _fmtDay(ds){ if(!ds) return '—'; const t=new Date(ds+'T12:00:00Z');
+  return t.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short'})+' '+t.getUTCDate()+' '+t.toLocaleDateString('en-US',{timeZone:'UTC',month:'short'}); }
+function _relDay(ds){ const td=_etDate(); if(ds===td) return 'today'; if(ds===_nextTradingDay(td) && Date.parse(ds)-Date.parse(td)<=86400000) return 'tomorrow'; return _fmtDay(ds); }
+function _instName(i){ return i==='SVXY'?svN():i==='UVXY'?uvN():'Cash'; }
+function _actionState(){
+  const bh=(typeof DATA!=='undefined' && DATA && DATA.bar_history) || [], lb=bh[bh.length-1]; if(!lb) return null;
+  const today=_etDate(), sod=_etNow().sod, a=_ACT[lb.signal];
+  const st={decided:lb.date, act:a?{from:a[0], to:a[1], verb:a[2]}:null, nextDec:_nextTradingDay(lb.date)};
+  if(lb.date===today && sod<_AH_END_SOD){ st.phase='pending'; return st; }
+  const nd=st.nextDec;
+  st.phase = (today<nd || (today===nd && sod<_CLOSE_SOD)) ? 'waiting' : (today===nd && sod<_LATE_SOD) ? 'closing' : 'late';
+  return st;
+}
+function _actVerb(a){ return a.verb+' '+_instName(a.verb==='Sell'?a.from:a.to); }
 function updateLivePosition(src){
   const L = src || LIVE; if(!L || !L.official) return;
-  const o = L.official, raw = o.position || 'CASH';
+  let o = L.official, raw = o.position || 'CASH';
+  const _as=_actionState(), nxEl=document.getElementById('lv-posnext');
+  const _pend = _as && _as.phase==='pending' && _as.act;
+  if(_pend && _as.act.from!==_as.act.to){
+    raw = _as.act.from==='SVXY'?'LONG_VOL_SELLER':_as.act.from==='UVXY'?'LONG_VOL':'CASH';
+    o = {...o, position:raw, open_pnl:null, open_pnl_live:false};
+  }
+  if(nxEl){
+    if(_pend){ const k=_as.act.to;
+      nxEl.innerHTML=`${_as.act.from!==_as.act.to?'&rarr; '+_instName(k):_actVerb(_as.act)} <span>in after-hours, by 8pm ET</span>`;
+      nxEl.className='live-posnext '+(k==='SVXY'?'pos-svxy':k==='UVXY'?'pos-uvxy':'pos-cash');
+      nxEl.title=`Decided on the ${_fmtDay(_as.decided)} close (published ~6pm ET); placed in that evening's after-hours session.`;
+    } else { nxEl.innerHTML=''; nxEl.className='live-posnext'; nxEl.title=''; }
+  }
   const sv = raw==='LONG_VOL_SELLER', uv = raw==='LONG_VOL';
   const _ps=(o&&o.pos_size!=null)?o.pos_size:(((DATA&&DATA.bar_history)||[]).slice(-1)[0]||{}).pos_size;
   const name = sv?svSizeName(_ps):uv?uvN():'CASH';
   const pcls = sv?'pos-svxy':uv?'pos-uvxy':'pos-cash';
   const posEl=document.getElementById('lv-pos');
   if(posEl){ posEl.textContent=name; posEl.className='live-val '+pcls; }
-  const pnl = _openPosReturn(L, sv, uv, o.entry_date, o.open_pnl);
+  const pnl = (o===L.official) ? _openPosReturn(L, sv, uv, o.entry_date, o.open_pnl) : null;
   const pnlEl=document.getElementById('lv-pospnl');
   if(pnlEl){
     const _prelimPnl = !(o.open_pnl_live===true);
@@ -3355,7 +3395,7 @@ function renderSignalMonitor(histBar){
         `<div class="sig-proj-row1">`
       +   `<div><span class="lbl">Position</span>${chip(posInstr(curPos))}</div>`
       +   `<div class="sig-proj-arrow">&rarr;</div>`
-      +   `<div><span class="lbl lbl-proj">Same-day after-hours</span>${chip(proj)}</div>`
+      +   `<div><span class="lbl lbl-proj">Same-day after-hours (${_fmtDay(b.date)})</span>${chip(proj)}</div>`
       +   `</div>`
       + entryMix + exitMix + decisionLogic
       + `<div class="sig-proj-note">Actual signals <b>as of ${b.date}</b> (hovered bar): position held that day and what the strategy did in that day's after-hours. Move off the chart to return to live/today.</div>`;
@@ -3363,12 +3403,25 @@ function renderSignalMonitor(histBar){
     const off = (L&&L.official&&L.official.position)?posInstr(L.official.position):'CASH';
     const _clk = `<span class="sig-info" style="color:var(--teal)">&#9201;</span>`;
     const note = `Signals finalize once the CBOE end-of-day VIX term structure posts (~<b>5:30pm&nbsp;ET</b>) and the day's close is confirmed; the decision is published by ~<b>6pm&nbsp;ET</b> and trades the <b>same day in after-hours</b> (~6&ndash;8pm&nbsp;ET; the backtest uses the 4pm close as the fill). If a position is open, it is evaluated against the <b>exit</b> indicators. If any of the 6 exit indicators is triggered, the position is closed the same evening &mdash; except that a short-vol Neg-Vol, MOVE/VIX or Rollover exit is <b>held</b> while the short-vol entry conditions are still met. Hover over the ${_clk} to the right of the Current values for its refresh timing, and hover over the bar to the right of the ${_clk} to view more details on the current value of the indicator and its positioning against the entry / exit criteria.`;
+    const A=_actionState(), _badge=(k,t)=>`<span class="act-badge act-${k}">${t}</span>`;
+    let row1, timing='';
+    if(A && A.phase==='pending' && A.act){
+      row1 = `<div><span class="lbl">Current position</span>${chip(A.act.from)}</div>`
+        + `<div class="sig-proj-arrow">&rarr;</div>`
+        + `<div><span class="lbl lbl-proj">Tonight&rsquo;s after-hours (by 8pm ET)</span>${chip(A.act.to)} ${_badge('pending','Pending')}</div>`;
+      timing = `<div class="act-line">Action: <b>${_actVerb(A.act)}</b> in <b>today&rsquo;s after-hours session, by 8pm&nbsp;ET</b> &mdash; decided on today&rsquo;s close. The next decision comes from the <b>${_fmtDay(A.nextDec)} close</b>.</div>`;
+    } else {
+      const nd = A ? A.nextDec : null, _ndl = nd ? (_relDay(nd)==='today'?'today&rsquo;s':_relDay(nd)==='tomorrow'?'tomorrow&rsquo;s':_fmtDay(nd)) : 'the same-day';
+      const _doneB = (A && A.act) ? ' '+_badge('done','&#10003; '+(A.act.from===A.act.to?A.act.verb.replace(' to',''):A.act.verb==='Sell'?'Sold':'Bought')+' '+(_relDay(A.decided)==='today'?'tonight':_fmtDay(A.decided))+' AH') : '';
+      row1 = `<div><span class="lbl">Current position</span>${chip(off)}${_doneB}</div>`
+        + `<div class="sig-proj-arrow">&rarr;</div>`
+        + `<div><span class="lbl lbl-proj">Projected for ${_ndl} after-hours</span>${_await?'<b style="color:var(--dim)">Awaiting first prints</b>':chip(proj)+ovr}${A&&A.phase==='late'?' '+_badge('late','Not published yet'):A&&A.phase==='closing'?' '+_badge('wait','Awaiting close data'):''}</div>`;
+      if(A && A.act) timing = `<div class="act-line">&#10003; ${_actVerb(A.act)} &mdash; placed in the ${_fmtDay(A.decided)} after-hours session (decided on that close).</div>`;
+      if(A && A.phase==='late') timing += `<div class="act-line act-warn">&#9888; The decision from the ${_fmtDay(nd)} close has not been published yet (normally ~6pm&nbsp;ET). The projection below is indicative only.</div>`;
+    }
     html =
-        `<div class="sig-proj-row1">`
-      +   `<div><span class="lbl">Current position</span>${chip(off)}</div>`
-      +   `<div class="sig-proj-arrow">&rarr;</div>`
-      +   `<div><span class="lbl lbl-proj">Projected (same-day AH)</span>${_await?'<b style="color:var(--dim)">Awaiting first prints</b>':chip(proj)+ovr}</div>`
-      +   `</div>`
+        `<div class="sig-proj-row1">${row1}</div>`
+      + timing
       + entryMix + exitMix + decisionLogic
       + `<div class="sig-proj-note">${note}</div>`;
   }
@@ -3480,7 +3533,10 @@ function renderSignalMonitor(histBar){
       'Vol-follow':compEntry[2][1], 'UVXY gate':compEntry[3][1], 'Cool-off':compEntry[4][1], 'Post-spike':compEntry[5][1], 'Events':compEntry[6][1], 'Size now':'Current short-vol size, including any dip add or recovery trim already applied this trade.', 'Dip add':`Once per short-vol trade: when the open P&L (SVXY basis) falls to −${Math.round(_k9.k37*100)}%, add half a unit at the close (skipped on a sustained-spike day). Drawdowns of that size have tended to recover, so buying more lowers the average entry. Shows the open P&L until it fires; Done after.`, 'Trim':`After a dip add: once the blended position recovers to +${Math.round(_k9.k38*100)}%, sell the added half unit at the close and bank it, returning to base size. Waiting = add made, trim not yet reached.`, 'Entry size':compSize[0][1] };
     eNames.forEach((n,i)=>{ _mDesc[n]=rows[i][1]; }); EXIDX.forEach(i=>{ _mDesc[xNames[i]]=exitRules[i][1]; });
     const help=t=>`<span class="mini-help" title="${(''+t).replace(/"/g,'&quot;')}">&#9432;</span>`;
-    let mh=`<div class="mini-pos">${posCell('Current',moff,'var(--yellow)')} <span class="sig-proj-arrow">&rarr;</span> ${_await?'<span style="color:var(--white)">Projected</span> <span style="color:var(--dim)">Awaiting prints</span>':posCell('Projected',proj,'var(--white)')}</div>`;
+    const _mA = hist ? null : _actionState();
+    let mh = (_mA && _mA.phase==='pending' && _mA.act)
+      ? `<div class="mini-pos">${posCell('Current',_mA.act.from,'var(--yellow)')} <span class="sig-proj-arrow">&rarr;</span> ${posCell('Tonight AH',_mA.act.to,'var(--white)')} <span class="act-badge act-pending">${_actVerb(_mA.act)} by 8pm</span></div>`
+      : `<div class="mini-pos">${posCell('Current',moff,'var(--yellow)')}${_mA&&_mA.act?' <span class="act-badge act-done">&#10003; '+(_relDay(_mA.decided)==='today'?'tonight':_fmtDay(_mA.decided))+'</span>':''} <span class="sig-proj-arrow">&rarr;</span> ${_await?'<span style="color:var(--white)">Projected</span> <span style="color:var(--dim)">Awaiting prints</span>':posCell('Projected',proj,'var(--white)')}${_mA&&_mA.phase==='late'?' <span class="act-badge act-late">Not published</span>':''}</div>`;
     const _cmbo = inPos
       ? `Hold ${_pips(exHold,nExit,holdColor)} ${exHold}/${nExit} &nbsp; Exit ${_pips(exExit,nExit,'var(--cashc)')} ${exExit}/${nExit}${exHeld?` &nbsp; <span style="color:var(--amber)">Overridden ${exHeld}</span>`:''}`
       : `SV ${_pips(svxyN,SVN,'var(--teal)')} ${svxyN}/${SVN} &nbsp; LV ${_pips(uvxy4,4,'var(--coral)')} ${uvxy4}/4`;
