@@ -3049,6 +3049,7 @@ function renderSignalMonitor(histBar){
     if(k==='SVXY') return `<span class="sig-ind" style="color:${d?'var(--tealmut)':'var(--teal)'};font-weight:700">SVXY</span>`;
     if(k==='UVXY') return `<span class="sig-ind" style="color:${d?'var(--coralmut)':'var(--coral)'};font-weight:700">UVXY</span>`;
     if(k==='NA')   return '<span style="color:var(--namut);font-weight:700">N/A</span>';
+    if(k==='NEU')  return `<span class="sig-ind" style="color:${d?'var(--namut)':'var(--dimwhite)'};font-weight:700" title="Neutral: favours neither side and blocks neither">Neutral</span>`;
     return `<span class="sig-ind" style="color:${d?'var(--cashmut)':'var(--cashc)'};font-weight:700">Cash</span>`; };
   const num=(v,d=2)=>v==null||isNaN(v)?'<span style="color:var(--dim)">—</span>':(v).toFixed(d);
   const pct=(v,d=1)=>v==null||isNaN(v)?'<span style="color:var(--dim)">—</span>':(v>=0?'+':'')+(v*100).toFixed(d)+'%';
@@ -3375,14 +3376,14 @@ function renderSignalMonitor(histBar){
                   : crush ? 'CRUSH OVERRIDE ACTIVE' : 'VOL-FOLLOW OVERRIDE ACTIVE';
   const _csv = ovrActive ? ' style="color:var(--tealmut)"'  : '';
   const _cuv = ovrActive ? ' style="color:var(--coralmut)"' : '';
-  const _cca = ovrActive ? ' style="color:var(--cashmut)"' : ' style="color:var(--cashc)"';
+  const _cca = ovrActive ? ' style="color:var(--namut)"' : ' style="color:var(--dimwhite)"';
   const DOT = ' <span style="color:var(--border2)">&middot;</span> ';
   const ovrFront = ovrActive ? `<b style="color:${ovrColor}">${ovrLabel}</b>${DOT}` : '';
   const blkFront = _blocked ? `<b style="color:var(--cashc)">HELD BACK BY ${(''+_blkName).toUpperCase()}</b>${DOT}` : '';
   const noOvr    = (ovrActive||_blocked) ? '' : `${DOT}<span style="color:var(--cashmut);font-weight:600">No override</span>`;
   const entryMix = `<div class="sig-proj-mixline"><span class="lbl">Entry indicator mix</span>`
     + ovrFront + blkFront
-    + `<span class="vt-sv"${_csv}>${sv} short vol</span>${DOT}<span class="vt-uv"${_cuv}>${uv} long vol</span>${DOT}<span class="vt-neu"${_cca}>${neu} cash</span>`
+    + `<span class="vt-sv"${_csv}>${sv} short vol</span>${DOT}<span class="vt-uv"${_cuv}>${uv} long vol</span>${DOT}<span class="vt-neu"${_cca}>${neu} neutral</span>`
     + noOvr
     + `${DOT}<span class="sig-rf">(${entryRefreshed}/${nEntry} refreshed)</span></div>`;
   const exitMix = `<div class="sig-proj-mixline" style="margin-bottom:7px"><span class="lbl">Exit indicator mix</span>`
@@ -3580,6 +3581,7 @@ function renderSignalMonitor(histBar){
       if(s==='SVXY') return `<span style="color:${d?'var(--tealmut)':'var(--teal)'}">SVXY</span>`;
       if(s==='UVXY') return `<span style="color:${d?'var(--coralmut)':'var(--coral)'}">UVXY</span>`;
       if(s==='NA')   return '<span style="color:var(--namut)">N/A</span>';
+      if(s==='NEU')  return `<span style="color:${d?'var(--namut)':'var(--dimwhite)'}" title="Neutral: favours neither side and blocks neither">Neutral</span>`;
       return `<span style="color:${d?'var(--cashmut)':'var(--cashc)'}">Cash</span>`; };
     const mStat=i=>{
       const s=exState(i);
