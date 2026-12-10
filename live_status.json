@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-10T23:20:26+00:00",
+  "generated_utc": "2026-12-10T23:25:22+00:00",
   "market": {
     "vix_spot": 26.23,
     "vix1m_used": 26.23,
@@ -133,10 +133,10 @@
         "day_high": 7266.1299,
         "regular_price": 7046.5698,
         "regular_change": -0.029057,
-        "ext_price": 7051.38,
-        "ext_change": 0.000683,
+        "ext_price": 7042.36,
+        "ext_change": -0.000598,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:20:27+00:00"
+        "time": "2026-12-10T23:25:24+00:00"
       },
       "svxy": {
         "price": 50.61,
@@ -151,7 +151,7 @@
         "ext_price": 50.42,
         "ext_change": -0.003754,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:00:08+00:00"
+        "time": "2026-12-10T23:00:00+00:00"
       },
       "uvxy": {
         "price": 23.45,
@@ -163,10 +163,10 @@
         "day_high": 24.0,
         "regular_price": 23.45,
         "regular_change": 0.218182,
-        "ext_price": 23.4522,
-        "ext_change": 9.4e-05,
+        "ext_price": 23.6237,
+        "ext_change": 0.007407,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:19:47+00:00"
+        "time": "2026-12-10T23:25:03+00:00"
       },
       "svix": {
         "price": 16.7392,
@@ -178,10 +178,10 @@
         "day_high": 19.8799,
         "regular_price": 16.7392,
         "regular_change": -0.141214,
-        "ext_price": 16.76,
-        "ext_change": 0.001243,
+        "ext_price": 16.7286,
+        "ext_change": -0.000633,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:18:18+00:00"
+        "time": "2026-12-10T23:25:21+00:00"
       },
       "uvix": {
         "price": 48.9,
@@ -193,10 +193,10 @@
         "day_high": 50.01,
         "regular_price": 48.9,
         "regular_change": 0.302611,
-        "ext_price": 48.5,
-        "ext_change": -0.00818,
+        "ext_price": 48.8065,
+        "ext_change": -0.001912,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:08:06+00:00"
+        "time": "2026-12-10T23:24:14+00:00"
       },
       "tqqq": {
         "price": 44.25,
@@ -208,10 +208,10 @@
         "day_high": 49.91,
         "regular_price": 44.25,
         "regular_change": -0.102434,
-        "ext_price": 44.1856,
-        "ext_change": -0.001455,
+        "ext_price": 43.9375,
+        "ext_change": -0.007062,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:20:19+00:00"
+        "time": "2026-12-10T23:25:21+00:00"
       },
       "sqqq": {
         "price": 49.2904,
@@ -223,10 +223,10 @@
         "day_high": 49.51,
         "regular_price": 49.2904,
         "regular_change": 0.103187,
-        "ext_price": 49.39,
-        "ext_change": 0.002021,
+        "ext_price": 49.65,
+        "ext_change": 0.007296,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:20:29+00:00"
+        "time": "2026-12-10T23:25:25+00:00"
       },
       "spy": {
         "price": 702.92,
@@ -238,10 +238,10 @@
         "day_high": 725.58,
         "regular_price": 702.92,
         "regular_change": -0.030656,
-        "ext_price": 703.4,
-        "ext_change": 0.000683,
+        "ext_price": 702.5,
+        "ext_change": -0.000598,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-10T23:20:27+00:00"
+        "time": "2026-12-10T23:25:24+00:00"
       }
     }
   },
@@ -293,14 +293,15 @@
   },
   "cboe_refreshed": true,
   "official": {
-    "date": "2026-12-09",
-    "position": "CASH",
-    "signal": "CASH",
-    "open_pnl": 0.0,
+    "date": "2026-12-10",
+    "position": "LONG_VOL_SELLER",
+    "signal": "LONG_SVXY",
+    "open_pnl": -0.001972,
     "equity": 193751230.59,
-    "entry_date": null,
-    "entry_price": null,
-    "pos_size": 0.0
+    "entry_date": "2026-12-10",
+    "entry_price": 50.71,
+    "pos_size": 1.0,
+    "open_pnl_live": true
   },
   "note": "Term structure is CBOE end-of-day (re-fetched only after the ~5:30pm ET post; cached intraday). VIX spot & ETF quotes are Yahoo intraday (~15-min delayed). Live signals refresh ~every 5 min so you can see where the EOD reading is heading; signals finalize at the ~7pm ET evaluation and trade the next open."
 }
