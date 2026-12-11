@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-11T09:00:40+00:00",
+  "generated_utc": "2026-12-11T09:05:26+00:00",
   "market": {
     "vix_spot": 26.25,
     "vix1m_used": 26.25,
@@ -43,10 +43,10 @@
         "day_high": 26.53,
         "regular_price": 26.25,
         "regular_change": 0.267504,
-        "ext_price": 27.13,
-        "ext_change": 0.033524,
+        "ext_price": 27.17,
+        "ext_change": 0.035048,
         "reg_time": "2026-12-10T21:10:00+00:00",
-        "time": "2026-12-11T08:45:31+00:00"
+        "time": "2026-12-11T08:50:16+00:00"
       },
       "vix9d": {
         "price": 28.34,
@@ -127,16 +127,16 @@
         "price": 7046.5698,
         "prev_close": 7257.4502,
         "change_pct": -0.029057,
-        "session": "post",
+        "session": "pre",
         "asof_date": "2026-12-10",
         "prev_date": "2026-12-09",
         "day_high": 7266.1299,
         "regular_price": 7046.5698,
         "regular_change": -0.029057,
-        "ext_price": 7045.57,
-        "ext_change": -0.000142,
+        "ext_price": 6998.45,
+        "ext_change": -0.006829,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-11T00:55:00+00:00"
+        "time": "2026-12-11T09:05:12+00:00"
       },
       "svxy": {
         "price": 50.61,
@@ -157,16 +157,16 @@
         "price": 23.45,
         "prev_close": 19.25,
         "change_pct": 0.218182,
-        "session": "post",
+        "session": "pre",
         "asof_date": "2026-12-10",
         "prev_date": "2026-12-09",
         "day_high": 24.0,
         "regular_price": 23.45,
         "regular_change": 0.218182,
-        "ext_price": 23.31,
-        "ext_change": -0.00597,
+        "ext_price": 24.43,
+        "ext_change": 0.041791,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-11T00:55:00+00:00"
+        "time": "2026-12-11T09:05:20+00:00"
       },
       "svix": {
         "price": 16.7392,
@@ -202,46 +202,46 @@
         "price": 44.25,
         "prev_close": 49.3016,
         "change_pct": -0.102463,
-        "session": "post",
+        "session": "pre",
         "asof_date": "2026-12-10",
         "prev_date": "2026-12-09",
         "day_high": 49.91,
         "regular_price": 44.25,
         "regular_change": -0.102463,
-        "ext_price": 43.79,
-        "ext_change": -0.010395,
+        "ext_price": 42.69,
+        "ext_change": -0.035254,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-11T00:55:00+00:00"
+        "time": "2026-12-11T09:05:30+00:00"
       },
       "sqqq": {
         "price": 49.2904,
         "prev_close": 44.68,
         "change_pct": 0.103187,
-        "session": "post",
+        "session": "pre",
         "asof_date": "2026-12-10",
         "prev_date": "2026-12-09",
         "day_high": 49.51,
         "regular_price": 49.2904,
         "regular_change": 0.103187,
-        "ext_price": 49.8093,
-        "ext_change": 0.010527,
+        "ext_price": 51.08,
+        "ext_change": 0.036307,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-11T00:55:00+00:00"
+        "time": "2026-12-11T09:05:25+00:00"
       },
       "spy": {
         "price": 702.92,
         "prev_close": 725.15,
         "change_pct": -0.030656,
-        "session": "post",
+        "session": "pre",
         "asof_date": "2026-12-10",
         "prev_date": "2026-12-09",
         "day_high": 725.58,
         "regular_price": 702.92,
         "regular_change": -0.030656,
-        "ext_price": 702.82,
-        "ext_change": -0.000142,
+        "ext_price": 698.12,
+        "ext_change": -0.006829,
         "reg_time": "2026-12-10T21:00:00+00:00",
-        "time": "2026-12-11T00:55:00+00:00"
+        "time": "2026-12-11T09:05:12+00:00"
       }
     }
   },
@@ -291,7 +291,7 @@
       "expected": "ICE MOVE \u00f7 VIX; refreshes intraday when MOVE is available, combined with the 4pm VIX close at ~7pm."
     }
   },
-  "cboe_refreshed": true,
+  "cboe_refreshed": false,
   "official": {
     "date": "2026-12-10",
     "position": "LONG_VOL_SELLER",
