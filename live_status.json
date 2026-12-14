@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-14T21:30:30+00:00",
+  "generated_utc": "2026-12-14T21:35:24+00:00",
   "market": {
     "vix_spot": 24.61,
     "vix1m_used": 24.61,
@@ -109,15 +109,15 @@
         "time": "2026-12-14T21:00:00+00:00"
       },
       "move": {
-        "price": 92.3354,
+        "price": 92.3565,
         "prev_close": 87.6148,
-        "change_pct": 0.053879,
+        "change_pct": 0.05412,
         "session": "regular",
         "asof_date": "2026-12-14",
         "prev_date": "2026-12-11",
         "day_high": 93.3308,
-        "regular_price": 92.3354,
-        "regular_change": 0.053879,
+        "regular_price": 92.3565,
+        "regular_change": 0.05412,
         "ext_price": null,
         "ext_change": null,
         "reg_time": "2026-12-14T21:00:00+00:00",
@@ -133,10 +133,10 @@
         "day_high": 7126.6001,
         "regular_price": 6984.5801,
         "regular_change": -0.011421,
-        "ext_price": 7002.8,
-        "ext_change": 0.002608,
+        "ext_price": 7003.59,
+        "ext_change": 0.002722,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:30:21+00:00"
+        "time": "2026-12-14T21:35:09+00:00"
       },
       "svxy": {
         "price": 50.9005,
@@ -163,10 +163,10 @@
         "day_high": 23.23,
         "regular_price": 22.88,
         "regular_change": 0.035294,
-        "ext_price": 22.7,
-        "ext_change": -0.007867,
+        "ext_price": 22.56,
+        "ext_change": -0.013986,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:29:40+00:00"
+        "time": "2026-12-14T21:34:44+00:00"
       },
       "svix": {
         "price": 16.96,
@@ -178,10 +178,10 @@
         "day_high": 18.03,
         "regular_price": 16.96,
         "regular_change": -0.024166,
-        "ext_price": 17.01,
-        "ext_change": 0.002948,
+        "ext_price": 17.1234,
+        "ext_change": 0.009634,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:27:48+00:00"
+        "time": "2026-12-14T21:33:50+00:00"
       },
       "uvix": {
         "price": 47.25,
@@ -193,10 +193,10 @@
         "day_high": 48.0,
         "regular_price": 47.25,
         "regular_change": 0.051706,
-        "ext_price": 46.43,
-        "ext_change": -0.017354,
+        "ext_price": 46.39,
+        "ext_change": -0.018201,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:30:13+00:00"
+        "time": "2026-12-14T21:35:22+00:00"
       },
       "tqqq": {
         "price": 44.15,
@@ -208,10 +208,10 @@
         "day_high": 48.0,
         "regular_price": 44.15,
         "regular_change": -0.037753,
-        "ext_price": 44.655,
-        "ext_change": 0.011438,
+        "ext_price": 44.6397,
+        "ext_change": 0.011092,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:30:32+00:00"
+        "time": "2026-12-14T21:35:20+00:00"
       },
       "sqqq": {
         "price": 49.2704,
@@ -223,10 +223,10 @@
         "day_high": 49.7099,
         "regular_price": 49.2704,
         "regular_change": 0.03749,
-        "ext_price": 48.7101,
-        "ext_change": -0.011372,
+        "ext_price": 48.7486,
+        "ext_change": -0.010591,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:30:33+00:00"
+        "time": "2026-12-14T21:35:23+00:00"
       },
       "spy": {
         "price": 697.94,
@@ -238,10 +238,10 @@
         "day_high": 711.64,
         "regular_price": 697.94,
         "regular_change": -0.011234,
-        "ext_price": 699.76,
-        "ext_change": 0.002608,
+        "ext_price": 699.84,
+        "ext_change": 0.002722,
         "reg_time": "2026-12-14T21:00:00+00:00",
-        "time": "2026-12-14T21:30:21+00:00"
+        "time": "2026-12-14T21:35:09+00:00"
       }
     }
   },
@@ -285,8 +285,8 @@
       "expected": "Live VIX1M \u00f7 VIX3M (both Yahoo intraday)."
     },
     "move_vix_ratio": {
-      "value": 3.7519,
-      "changed_utc": "2026-12-14T21:30:30+00:00",
+      "value": 3.7528,
+      "changed_utc": "2026-12-14T21:35:24+00:00",
       "cadence": "live",
       "expected": "ICE MOVE \u00f7 VIX; refreshes intraday when MOVE is available, combined with the 4pm VIX close at ~7pm."
     }
