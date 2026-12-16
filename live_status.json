@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-16T01:55:19+00:00",
+  "generated_utc": "2026-12-16T09:00:26+00:00",
   "market": {
-    "vix_spot": 25.4,
-    "vix1m_used": 25.4,
+    "vix_spot": 25.38,
+    "vix1m_used": 25.38,
     "vix9d_used": 26.04,
     "vix3m_used": 25.83,
     "vvix_used": 105.82,
@@ -10,48 +10,48 @@
       "vix9d": 26.04,
       "vix9d_date": "2026-12-15",
       "vix9d_chg": 0.030471,
-      "vix9d_ref": 25.27,
-      "vix1m": 24.61,
-      "vix1m_date": "2026-12-14",
-      "vix1m_chg": 0.058495,
-      "vix1m_ref": 24.61,
+      "vix9d_ref": 26.04,
+      "vix1m": 25.4,
+      "vix1m_date": "2026-12-15",
+      "vix1m_chg": 0.032101,
+      "vix1m_ref": 25.4,
       "vix3m": 25.83,
       "vix3m_date": "2026-12-15",
       "vix3m_chg": 0.030726,
-      "vix3m_ref": 25.06,
+      "vix3m_ref": 25.83,
       "vix6m": 26.1,
       "vix6m_date": "2026-12-15",
       "vix6m_chg": 0.021926,
-      "vix6m_ref": 25.54,
+      "vix6m_ref": 26.1,
       "vix1y": 25.74,
       "vix1y_date": "2026-12-15",
       "vix1y_chg": 0.01981,
-      "vix1y_ref": 25.24,
+      "vix1y_ref": 25.74,
       "vvix": 105.82,
       "vvix_date": "2026-12-15",
       "vvix_chg": 0.006946,
-      "vvix_ref": 105.09
+      "vvix_ref": 105.82
     },
     "quotes": {
       "vix": {
-        "price": 25.4,
-        "prev_close": 24.61,
-        "change_pct": 0.032101,
-        "session": "regular",
+        "price": 25.38,
+        "prev_close": 25.4,
+        "change_pct": -0.000787,
+        "session": "pre",
         "asof_date": "2026-12-15",
         "prev_date": "2026-12-14",
         "day_high": 25.57,
-        "regular_price": 25.4,
-        "regular_change": 0.03336,
-        "ext_price": null,
-        "ext_change": null,
-        "reg_time": "2026-12-15T21:15:00+00:00",
-        "time": "2026-12-15T21:15:00+00:00"
+        "regular_price": 25.38,
+        "regular_change": 0.032547,
+        "ext_price": 24.37,
+        "ext_change": -0.039795,
+        "reg_time": "2026-12-15T21:10:00+00:00",
+        "time": "2026-12-16T08:45:16+00:00"
       },
       "vix9d": {
         "price": 26.04,
-        "prev_close": 25.27,
-        "change_pct": 0.030471,
+        "prev_close": 26.04,
+        "change_pct": 0.0,
         "session": "regular",
         "asof_date": "2026-12-15",
         "prev_date": "2026-12-14",
@@ -65,8 +65,8 @@
       },
       "vix3m": {
         "price": 25.83,
-        "prev_close": 25.06,
-        "change_pct": 0.030726,
+        "prev_close": 25.83,
+        "change_pct": 0.0,
         "session": "regular",
         "asof_date": "2026-12-15",
         "prev_date": "2026-12-14",
@@ -80,8 +80,8 @@
       },
       "vvix": {
         "price": 105.82,
-        "prev_close": 105.09,
-        "change_pct": 0.006946,
+        "prev_close": 105.82,
+        "change_pct": 0.0,
         "session": "regular",
         "asof_date": "2026-12-15",
         "prev_date": "2026-12-14",
@@ -95,8 +95,8 @@
       },
       "vix1y": {
         "price": 25.74,
-        "prev_close": 25.24,
-        "change_pct": 0.01981,
+        "prev_close": 25.74,
+        "change_pct": 0.0,
         "session": "regular",
         "asof_date": "2026-12-15",
         "prev_date": "2026-12-14",
@@ -136,7 +136,7 @@
         "ext_price": 6873.57,
         "ext_change": -0.002885,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:59+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "svxy": {
         "price": 50.5,
@@ -151,7 +151,7 @@
         "ext_price": 50.01,
         "ext_change": -0.009703,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:37+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "uvxy": {
         "price": 23.62,
@@ -166,7 +166,7 @@
         "ext_price": 24.4019,
         "ext_change": 0.033103,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:53+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "svix": {
         "price": 16.5968,
@@ -181,7 +181,7 @@
         "ext_price": 16.2517,
         "ext_change": -0.020793,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:56+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "uvix": {
         "price": 49.21,
@@ -196,7 +196,7 @@
         "ext_price": 51.0,
         "ext_change": 0.036375,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:35+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "tqqq": {
         "price": 43.13,
@@ -211,7 +211,7 @@
         "ext_price": 42.6902,
         "ext_change": -0.010197,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:59+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "sqqq": {
         "price": 50.41,
@@ -226,7 +226,7 @@
         "ext_price": 50.95,
         "ext_change": 0.010712,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:59+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       },
       "spy": {
         "price": 689.69,
@@ -241,15 +241,15 @@
         "ext_price": 687.7,
         "ext_change": -0.002885,
         "reg_time": "2026-12-15T21:00:00+00:00",
-        "time": "2026-12-16T00:59:59+00:00"
+        "time": "2026-12-16T00:55:00+00:00"
       }
     }
   },
   "derived": {
-    "contango": 0.016929,
+    "contango": 0.01773,
     "backend_slope": 0.010453,
-    "vdelta": -0.64,
-    "ratio_1m_3m": 0.9834,
+    "vdelta": -0.66,
+    "ratio_1m_3m": 0.9826,
     "move_vix_ratio": 3.65,
     "regime": "contango"
   },
@@ -261,32 +261,32 @@
       "expected": "Live ^VIX9D (Yahoo), ~5-min refresh; falls back to CBOE EOD if unavailable. The 4pm close value feeds the ~7pm evaluation."
     },
     "vix1m": {
-      "value": 25.4,
-      "changed_utc": "2026-12-15T21:30:25+00:00",
+      "value": 25.38,
+      "changed_utc": "2026-12-16T09:00:26+00:00",
       "cadence": "live",
       "expected": "Live VIX spot, refreshes ~every 5 min. The 4pm close value is the one that feeds the ~7pm evaluation."
     },
     "contango": {
-      "value": 0.0169,
-      "changed_utc": "2026-12-15T21:30:25+00:00",
+      "value": 0.0177,
+      "changed_utc": "2026-12-16T09:00:26+00:00",
       "cadence": "live",
       "expected": "Live VIX3M \u00f7 VIX1M (both Yahoo intraday); finalises for the ~7pm evaluation."
     },
     "vdelta": {
-      "value": -0.64,
-      "changed_utc": "2026-12-15T21:30:25+00:00",
+      "value": -0.66,
+      "changed_utc": "2026-12-16T09:00:26+00:00",
       "cadence": "live",
       "expected": "Live VIX1M \u2212 VIX9D (both Yahoo intraday)."
     },
     "ratio_1m_3m": {
-      "value": 0.9834,
-      "changed_utc": "2026-12-15T21:30:25+00:00",
+      "value": 0.9826,
+      "changed_utc": "2026-12-16T09:00:26+00:00",
       "cadence": "live",
       "expected": "Live VIX1M \u00f7 VIX3M (both Yahoo intraday)."
     },
     "move_vix_ratio": {
-      "value": 3.6458,
-      "changed_utc": "2026-12-15T21:35:20+00:00",
+      "value": 3.6487,
+      "changed_utc": "2026-12-16T09:00:26+00:00",
       "cadence": "live",
       "expected": "ICE MOVE \u00f7 VIX; refreshes intraday when MOVE is available, combined with the 4pm VIX close at ~7pm."
     }
