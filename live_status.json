@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-17T01:00:27+00:00",
+  "generated_utc": "2026-12-17T01:05:29+00:00",
   "market": {
-    "vix_spot": 23.77,
-    "vix1m_used": 23.77,
+    "vix_spot": 25.4,
+    "vix1m_used": 25.4,
     "vix9d_used": 23.25,
     "vix3m_used": 24.51,
     "vvix_used": 99.89,
@@ -34,19 +34,19 @@
     },
     "quotes": {
       "vix": {
-        "price": 23.77,
+        "price": 25.4,
         "prev_close": 25.4,
-        "change_pct": -0.064173,
-        "session": "regular",
-        "asof_date": "2026-12-16",
-        "prev_date": "2026-12-15",
-        "day_high": 25.36,
-        "regular_price": 23.77,
-        "regular_change": -0.063436,
+        "change_pct": 0.0,
+        "session": "closed",
+        "asof_date": "2026-12-15",
+        "regular_price": 25.4,
+        "regular_change": 0.032101,
         "ext_price": null,
         "ext_change": null,
-        "reg_time": "2026-12-16T21:15:00+00:00",
-        "time": "2026-12-16T21:15:00+00:00"
+        "reg_time": "2026-12-15T20:15:00+00:00",
+        "time": "2026-12-15T20:15:00+00:00",
+        "prev_date": null,
+        "source": "cboe"
       },
       "vix9d": {
         "price": 23.25,
@@ -246,12 +246,12 @@
     }
   },
   "derived": {
-    "contango": 0.031132,
+    "contango": -0.035039,
     "backend_slope": 0.023664,
-    "vdelta": 0.52,
-    "ratio_1m_3m": 0.9698,
-    "move_vix_ratio": 3.64,
-    "regime": "contango"
+    "vdelta": 2.15,
+    "ratio_1m_3m": 1.0363,
+    "move_vix_ratio": 3.41,
+    "regime": "backwardation"
   },
   "signal_timing": {
     "vix9d": {
@@ -261,32 +261,32 @@
       "expected": "Live ^VIX9D (Yahoo), ~5-min refresh; falls back to CBOE EOD if unavailable. The 4pm close value feeds the ~7pm evaluation."
     },
     "vix1m": {
-      "value": 23.77,
-      "changed_utc": "2026-12-17T00:15:43+00:00",
+      "value": 25.4,
+      "changed_utc": "2026-12-17T01:05:29+00:00",
       "cadence": "live",
       "expected": "Live VIX spot, refreshes ~every 5 min. The 4pm close value is the one that feeds the ~7pm evaluation."
     },
     "contango": {
-      "value": 0.0311,
-      "changed_utc": "2026-12-17T00:15:43+00:00",
+      "value": -0.035,
+      "changed_utc": "2026-12-17T01:05:29+00:00",
       "cadence": "live",
       "expected": "Live VIX3M \u00f7 VIX1M (both Yahoo intraday); finalises for the ~7pm evaluation."
     },
     "vdelta": {
-      "value": 0.52,
-      "changed_utc": "2026-12-17T00:15:43+00:00",
+      "value": 2.15,
+      "changed_utc": "2026-12-17T01:05:29+00:00",
       "cadence": "live",
       "expected": "Live VIX1M \u2212 VIX9D (both Yahoo intraday)."
     },
     "ratio_1m_3m": {
-      "value": 0.9698,
-      "changed_utc": "2026-12-17T00:15:43+00:00",
+      "value": 1.0363,
+      "changed_utc": "2026-12-17T01:05:29+00:00",
       "cadence": "live",
       "expected": "Live VIX1M \u00f7 VIX3M (both Yahoo intraday)."
     },
     "move_vix_ratio": {
-      "value": 3.6417,
-      "changed_utc": "2026-12-17T00:15:43+00:00",
+      "value": 3.408,
+      "changed_utc": "2026-12-17T01:05:29+00:00",
       "cadence": "live",
       "expected": "ICE MOVE \u00f7 VIX; refreshes intraday when MOVE is available, combined with the 4pm VIX close at ~7pm."
     }
