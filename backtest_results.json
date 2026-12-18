@@ -1,22 +1,22 @@
 {
   "meta": {
-    "generated": "2026-12-18T05:55:26.664213",
+    "generated": "2026-12-18T23:01:31.085703",
     "start_capital": 100000.0,
     "start_date": "2011-12-02",
-    "end_date": "2026-12-17",
-    "trading_days": 3816,
+    "end_date": "2026-12-18",
+    "trading_days": 3817,
     "instruments": "SVXY / UVXY"
   },
   "summary": {
-    "total_return": 2051.517557,
-    "cagr": 0.654763,
-    "sharpe": 1.4677,
-    "sortino": 1.4617,
-    "calmar": 1.6397,
+    "total_return": 2105.390405,
+    "cagr": 0.657378,
+    "sharpe": 1.4717,
+    "sortino": 1.4657,
+    "calmar": 1.6463,
     "max_drawdown": -0.399317,
     "max_dd_duration": 230,
-    "final_equity": 205251755.7,
-    "spy_return": 4.753581,
+    "final_equity": 210639040.47,
+    "spy_return": 4.819586,
     "total_trades": 106,
     "win_rate": 0.6698,
     "profit_factor": 3.9702,
@@ -35,7 +35,7 @@
     "svxy_total_pnl": 155928541.55,
     "uvxy_total_pnl": 37722689.06,
     "cash_days": 1212,
-    "cash_pct": 0.3176,
+    "cash_pct": 0.3175,
     "max_consec_wins": 7,
     "max_consec_losses": 4,
     "expected_payoff": 1826898.4
@@ -22936,6 +22936,12 @@
       "equity": 205251755.7,
       "drawdown": 0.0,
       "runup": 206664.8818
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 210639040.47,
+      "drawdown": 0.0,
+      "runup": 212091.8819
     }
   ],
   "spy_curve": [
@@ -38202,6 +38208,10 @@
     {
       "date": "2026-12-17",
       "equity": 575957.08
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 582564.48
     }
   ],
   "trades": [
@@ -40760,13 +40770,13 @@
     },
     {
       "month": "2026-12",
-      "ret": 0.089488
+      "ret": 0.118084
     }
   ],
   "condition_counts": {
-    "bull_9d": 2484,
-    "bull_1m": 3216,
-    "bull_ratio": 2860,
+    "bull_9d": 2485,
+    "bull_1m": 3217,
+    "bull_ratio": 2861,
     "bear_9d": 1332,
     "bear_1m": 600,
     "bear_ratio": 59,
@@ -40778,7 +40788,7 @@
   "signal_counts": {
     "CASH": 1212,
     "LONG_SVXY": 92,
-    "HOLD_SVXY": 2357,
+    "HOLD_SVXY": 2358,
     "EXIT_SVXY": 91,
     "ADD_SVXY": 21,
     "TRIM_SVXY": 11,
@@ -235401,8 +235411,8 @@
       "contango": 0.08,
       "vdelta": 0.9,
       "ratio_1m_3m": 0.9259,
-      "move": 86.56,
-      "move_vix_ratio": 4.25,
+      "move": 87.84,
+      "move_vix_ratio": 4.31,
       "bull_9d": true,
       "bull_1m": true,
       "bull_ratio": true,
@@ -235418,7 +235428,7 @@
       "vix_sustained": false,
       "neg_vol": true,
       "cont_bull": true,
-      "obv_div": -0.198,
+      "obv_div": -0.194,
       "price_hi": true,
       "bear_roll": 0.0,
       "mv_hi": false,
@@ -235439,6 +235449,57 @@
       "sr_held": true,
       "elec_eve": false,
       "rec_guard": false
+    },
+    {
+      "date": "2026-12-18",
+      "position": "LONG_VOL_SELLER",
+      "equity": 210639040.47,
+      "open_pnl_pct": 0.087162,
+      "signal": "HOLD_SVXY",
+      "vix1m": 17.39,
+      "vix9d": 14.29,
+      "vix3m": 20.29,
+      "contango": 0.1668,
+      "vdelta": 3.1,
+      "ratio_1m_3m": 0.8571,
+      "move": 87.04,
+      "move_vix_ratio": 5.01,
+      "bull_9d": true,
+      "bull_1m": true,
+      "bull_ratio": true,
+      "bear_9d": false,
+      "bear_1m": false,
+      "bear_ratio": false,
+      "spike_9d": false,
+      "spike_1m": false,
+      "crush_9d": false,
+      "crush_1m": false,
+      "bb_buy": true,
+      "vix_fade": false,
+      "vix_sustained": false,
+      "neg_vol": false,
+      "cont_bull": true,
+      "obv_div": 0.083,
+      "price_hi": true,
+      "bear_roll": 0.0,
+      "mv_hi": false,
+      "mv_lo": false,
+      "pc_bull": false,
+      "high_vol_regime": false,
+      "bb_trend": -10.0326,
+      "vix1m_ma30": 23.0,
+      "svxy_price": 55.13,
+      "uvxy_price": 17.89,
+      "pos_size": 1.0,
+      "exit_held": false,
+      "sr_spike": 0.0397,
+      "sr_cond": false,
+      "sr_trigger": false,
+      "sr_trade": true,
+      "sr_hold_left": 9,
+      "sr_held": false,
+      "elec_eve": false,
+      "rec_guard": true
     }
   ]
 }
