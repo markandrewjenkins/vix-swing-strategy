@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T12:15:29+00:00",
+  "generated_utc": "2026-12-24T12:20:36+00:00",
   "market": {
     "vix_spot": 15.68,
     "vix1m_used": 15.68,
@@ -43,10 +43,10 @@
         "day_high": 17.5,
         "regular_price": 15.68,
         "regular_change": -0.096774,
-        "ext_price": 15.64,
-        "ext_change": -0.002551,
+        "ext_price": 15.62,
+        "ext_change": -0.003827,
         "reg_time": "2026-12-23T21:10:00+00:00",
-        "time": "2026-12-24T12:00:16+00:00"
+        "time": "2026-12-24T12:05:31+00:00"
       },
       "vix9d": {
         "price": 12.75,
@@ -109,15 +109,15 @@
         "time": "2026-12-23T21:00:00+00:00"
       },
       "move": {
-        "price": 85.05,
+        "price": 85.0467,
         "prev_close": 86.8903,
-        "change_pct": -0.02118,
+        "change_pct": -0.021218,
         "session": "regular",
         "asof_date": "2026-12-23",
         "prev_date": "2026-12-22",
         "day_high": 85.0891,
-        "regular_price": 85.05,
-        "regular_change": -0.02118,
+        "regular_price": 85.0467,
+        "regular_change": -0.021218,
         "ext_price": null,
         "ext_change": null,
         "reg_time": "2026-12-23T21:00:00+00:00",
@@ -285,8 +285,8 @@
       "expected": "Live VIX1M \u00f7 VIX3M (both Yahoo intraday)."
     },
     "move_vix_ratio": {
-      "value": 5.4241,
-      "changed_utc": "2026-12-24T12:10:27+00:00",
+      "value": 5.4239,
+      "changed_utc": "2026-12-24T12:20:36+00:00",
       "cadence": "live",
       "expected": "ICE MOVE \u00f7 VIX; refreshes intraday when MOVE is available, combined with the 4pm VIX close at ~7pm."
     }
