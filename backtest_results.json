@@ -1,22 +1,22 @@
 {
   "meta": {
-    "generated": "2026-12-29T07:41:17.510922",
+    "generated": "2026-12-29T23:01:28.953551",
     "start_capital": 100000.0,
     "start_date": "2011-12-02",
-    "end_date": "2026-12-28",
-    "trading_days": 3822,
+    "end_date": "2026-12-29",
+    "trading_days": 3823,
     "instruments": "SVXY / UVXY"
   },
   "summary": {
-    "total_return": 2198.617134,
-    "cagr": 0.661019,
-    "sharpe": 1.4778,
-    "sortino": 1.4714,
-    "calmar": 1.6554,
+    "total_return": 2192.503908,
+    "cagr": 0.660494,
+    "sharpe": 1.4771,
+    "sortino": 1.4708,
+    "calmar": 1.6541,
     "max_drawdown": -0.399317,
     "max_dd_duration": 230,
-    "final_equity": 219961713.41,
-    "spy_return": 4.909113,
+    "final_equity": 219350390.83,
+    "spy_return": 4.890632,
     "total_trades": 106,
     "win_rate": 0.6698,
     "profit_factor": 3.9702,
@@ -35,7 +35,7 @@
     "svxy_total_pnl": 155928541.55,
     "uvxy_total_pnl": 37722689.06,
     "cash_days": 1212,
-    "cash_pct": 0.3171,
+    "cash_pct": 0.317,
     "max_consec_wins": 7,
     "max_consec_losses": 4,
     "expected_payoff": 1826898.4
@@ -22972,6 +22972,12 @@
       "equity": 219961713.41,
       "drawdown": 0.0,
       "runup": 221483.282
+    },
+    {
+      "date": "2026-12-29",
+      "equity": 219350390.83,
+      "drawdown": -0.2779,
+      "runup": 220867.4527
     }
   ],
   "spy_curve": [
@@ -38262,6 +38268,10 @@
     {
       "date": "2026-12-28",
       "equity": 591526.52
+    },
+    {
+      "date": "2026-12-29",
+      "equity": 589676.45
     }
   ],
   "trades": [
@@ -40820,13 +40830,13 @@
     },
     {
       "month": "2026-12",
-      "ret": 0.167569
+      "ret": 0.164324
     }
   ],
   "condition_counts": {
-    "bull_9d": 2488,
-    "bull_1m": 3222,
-    "bull_ratio": 2866,
+    "bull_9d": 2489,
+    "bull_1m": 3223,
+    "bull_ratio": 2867,
     "bear_9d": 1334,
     "bear_1m": 600,
     "bear_ratio": 59,
@@ -40838,7 +40848,7 @@
   "signal_counts": {
     "CASH": 1212,
     "LONG_SVXY": 92,
-    "HOLD_SVXY": 2363,
+    "HOLD_SVXY": 2364,
     "EXIT_SVXY": 91,
     "ADD_SVXY": 21,
     "TRIM_SVXY": 11,
@@ -235802,6 +235812,57 @@
       "sr_trigger": false,
       "sr_trade": true,
       "sr_hold_left": 4,
+      "sr_held": false,
+      "elec_eve": false,
+      "rec_guard": true
+    },
+    {
+      "date": "2026-12-29",
+      "position": "LONG_VOL_SELLER",
+      "equity": 219350390.83,
+      "open_pnl_pct": 0.132124,
+      "signal": "HOLD_SVXY",
+      "vix1m": 15.55,
+      "vix9d": 13.08,
+      "vix3m": 18.45,
+      "contango": 0.1865,
+      "vdelta": 2.47,
+      "ratio_1m_3m": 0.8428,
+      "move": 89.14,
+      "move_vix_ratio": 5.73,
+      "bull_9d": true,
+      "bull_1m": true,
+      "bull_ratio": true,
+      "bear_9d": false,
+      "bear_1m": false,
+      "bear_ratio": false,
+      "spike_9d": false,
+      "spike_1m": false,
+      "crush_9d": false,
+      "crush_1m": false,
+      "bb_buy": true,
+      "vix_fade": false,
+      "vix_sustained": false,
+      "neg_vol": false,
+      "cont_bull": true,
+      "obv_div": 0.874,
+      "price_hi": true,
+      "bear_roll": 0.0,
+      "mv_hi": false,
+      "mv_lo": false,
+      "pc_bull": false,
+      "high_vol_regime": false,
+      "bb_trend": -4.2644,
+      "vix1m_ma30": 22.27,
+      "svxy_price": 57.41,
+      "uvxy_price": 15.78,
+      "pos_size": 1.0,
+      "exit_held": false,
+      "sr_spike": 0.0408,
+      "sr_cond": false,
+      "sr_trigger": false,
+      "sr_trade": true,
+      "sr_hold_left": 3,
       "sr_held": false,
       "elec_eve": false,
       "rec_guard": true
